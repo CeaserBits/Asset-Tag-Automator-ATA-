@@ -1,0 +1,108 @@
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+/* Shared Tag Styles (Preview & Print) */
+.asset-tag {
+    width: var(--ticket-width, 50mm);
+    height: var(--ticket-height, 30mm);
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2mm;
+    overflow: hidden;
+    position: relative;
+    background: white;
+    color: black;
+}
+
+.qr-container {
+    width: 48%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.qr-container img,
+.qr-container canvas,
+.qr-container svg {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.logo-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2px;
+    border-radius: 4px;
+    max-width: 30%;
+    max-height: 30%;
+}
+
+/* Screen Specific */
+@media screen {
+    #print-area {
+        display: none;
+    }
+}
+
+/* Print Specific */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #print-area,
+    #print-area * {
+        visibility: visible;
+    }
+
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block;
+        background: white;
+        color: black;
+        box-sizing: border-box;
+        /* Include padding in width */
+    }
+
+    /* Hide the main app container explicitly */
+    .flex.h-full {
+        display: none !important;
+    }
+
+    .asset-tag {
+        page-break-after: always;
+        break-inside: avoid;
+        margin: 0 auto;
+        flex-shrink: 0;
+        /* Ensure print doesn't shrink them either */
+    }
+}
